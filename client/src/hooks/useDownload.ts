@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
-import type { Video, VideoQuality, DownloadItem, HistoryItem } from '../types'
+import type { Video, VideoQuality, DownloadItem, HistoryItem } from '../../shared/schema'
 
 interface DownloadRequest {
   video: Video

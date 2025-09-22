@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Video } from '../types'
+import type { Video } from '../../shared/schema'
 
 export function useGemini() {
   const [isLoading, setIsLoading] = useState(false)

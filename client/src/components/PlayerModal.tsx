@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { QualityPicker } from './QualityPicker'
-import type { Video, VideoQuality } from '../types'
+import type { Video, VideoQuality } from '../../shared/schema'
 
 interface PlayerModalProps {
   video: Video

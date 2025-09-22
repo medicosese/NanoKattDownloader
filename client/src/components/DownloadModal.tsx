@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import type { Video, VideoQuality } from '../types'
+import type { Video, VideoQuality } from '../../shared/schema'
 
 interface DownloadModalProps {
   video: Video

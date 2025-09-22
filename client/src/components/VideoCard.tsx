@@ -1,5 +1,5 @@
 import React from 'react'
-import type { Video } from '../types'
+import type { Video } from '../../shared/schema'
 
 interface VideoCardProps {
   video: Video

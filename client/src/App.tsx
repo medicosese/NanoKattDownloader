@@ -12,7 +12,7 @@ import { HistorySidebar } from './components/HistorySidebar'
 import { useGemini } from './hooks/useGemini'
 import { useYtDlp } from './hooks/useYtDlp'
 import { useDownload } from './hooks/useDownload'
-import type { Video, VideoQuality, HistoryItem } from './types'
+import type { Video, VideoQuality, HistoryItem } from '../shared/schema'
 
 function NanKattDownloader() {
   // State

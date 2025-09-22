@@ -1,5 +1,5 @@
 import React from 'react'
-import type { HistoryItem } from '../types'
+import type { HistoryItem } from '../../shared/schema'
 
 interface HistorySidebarProps {
   isOpen: boolean

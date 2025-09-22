@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import type { VideoQuality } from '../types'
+import type { VideoQuality } from '../../shared/schema'
 
 interface QualityPickerProps {
   qualities: VideoQuality[]

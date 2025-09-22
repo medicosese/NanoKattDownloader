@@ -1,5 +1,5 @@
 import React from 'react'
-import type { DownloadItem } from '../types'
+import type { DownloadItem } from '../../shared/schema'
 
 interface DownloadProgressProps {
   downloads: DownloadItem[]

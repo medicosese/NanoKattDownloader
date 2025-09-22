@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { VideoQuality } from '../types'
+import type { VideoQuality } from '../../shared/schema'
 
 export function useYtDlp() {
   const [isLoading, setIsLoading] = useState(false)
