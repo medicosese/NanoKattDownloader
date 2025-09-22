@@ -1,0 +1,48 @@
+Build a complete, fully-tested, production-ready web app named "NanKatt Downloader" in ONE shot.
+
+Stack:
+- Frontend + Backend in a single Vite project (Vue 3 + TypeScript + Express proxy) → `npm run dev` spins up everything.
+- Use Vue 3 + Vite + TS + Tailwind + Framer Motion for smooth transitions.
+- Inline Express server (no separate folder) on port 3001, proxied by Vite dev server.
+- yt-dlp MUST be invoked via `yt-dlp` binary (assume already installed).
+- Google Gemini 2.5 Flash (free key via `@google/generative-ai`) for AI search.
+- Server-Sent Events (SSE) for live download progress.
+
+Core flow (must work 100 %):
+1. User types any text in search bar → Gemini returns 3-5 most related YouTube URLs → show as cards.
+2. "More" button → Gemini returns 5-15 more until user picks one.
+3. After pick, show 3 big buttons:
+   A. Live Play → inline player (YouTube iframe) with quality selector (auto list available qualities via yt-dlp -F).
+   B. Download Video → open quality picker (all real qualities) → download with progress bar (SSE).
+   C. Download Audio → quality picker (real bitrates) → MP3 download with progress bar (SSE).
+4. Progress bar: %, speed, ETA, cancel button; smooth 60 fps animation.
+5. History sidebar (swipe or button) with past downloads → re-download or open folder.
+
+Mandatory fixes for vibe coder:
+- yt-dlp MUST list REAL qualities (force `--list-formats` and parse format_id, ext, res, filesize).
+- If no filesize, show "~".
+- Never show empty quality list; fallback to "best" if parse fails.
+- Test every button before shipping; if broken, retry with fallback.
+- Single command: `npm run dev` (Vite + Express + proxy).
+- Build command `npm run build` outputs `dist/` ready for static host.
+- Include `.env.example` with `GEMINI_API_KEY=`.
+- README with exact setup steps (install yt-dlp, clone, npm i, copy .env, npm run dev).
+- Name in tab & header: "NanKatt Downloader".
+
+UI/UX polish:
+- Glassmorphism cards, dark theme default, gradient accents.
+- Search bar centered hero, pulses while Gemini thinks.
+- Cards animate in with Framer Motion (stagger 100 ms).
+- Player modal slides up, quality selector native select but styled.
+- Progress bar spring animation, changes color on finish.
+- Mobile first, swipe gestures, PWA ready (vite-plugin-pwa included).
+
+Final checklist (auto-run after code gen):
+1. Gemini search returns ≥3 valid URLs.
+2. Qualities list non-empty for video & audio.
+3. Download progresses to 100 %, file saved to `downloads/` folder.
+4. Player loads chosen quality instantly.
+5. No console errors; all network calls 200.
+6. `npm run build` succeeds and dist works on `serve`.
+
+Deliver the full project folder structure, every file, no placeholders, no todos.

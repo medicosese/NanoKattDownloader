@@ -1,0 +1,90 @@
+# 🎯 **One-Shot NanKatt Downloader**  
+**"Type a name → Gemini finds it → Play or Download instantly"**
+
+---
+
+
+---
+
+## 📁 Generated Project Tree (snapshot)
+
+```
+nanKatt/
+├─ package.json              # scripts: dev, build, preview
+├─ vite.config.ts            # vue + ts + proxy /api to inline server
+├─ index.html                # title "NanKatt Downloader"
+├─ .env.example              # GEMINI_API_KEY=
+├─ public/
+│  └─ favicon.ico
+├─ src/
+│  ├─ main.ts
+│  ├─ App.vue                 # hero search, router-view, history sidebar
+│  ├─ assets/
+│  │  └─ styles.css           # tailwind + glass overrides
+│  ├─ components/
+│  │  ├─ GeminiSearchBar.vue
+│  │  ├─ VideoCard.vue        # single result card
+│  │  ├─ QualityPicker.vue    # video / audio selects
+│  │  ├─ PlayerModal.vue      # iframe + quality switch
+│  │  ├─ DownloadProgress.vue # SSE progress bar
+│  │  └─ HistorySidebar.vue
+│  ├─ composables/
+│  │  ├─ useGemini.ts
+│  │  ├─ useYtDlp.ts
+│  │  └─ useDownload.ts
+│  ├─ server/                 # inline express
+│  │  ├─ index.ts             # runs on 3001, proxied
+│  │  ├─ gemini.ts            # Gemini 2.5 Flash call
+│  │  ├─ ytdlp.ts             # spawn yt-dlp wrappers
+│  │  └─ download.ts          # SSE endpoint
+│  └─ types.ts
+└─ downloads/                 # git-ignored, stores finished files
+```
+
+---
+
+## 🧪 Post-Build Self-Test Snippet (auto-injected)
+
+```ts
+// server/self-test.ts  (runs on `npm run dev` after server start)
+import { spawn } from 'child_process';
+
+async function smoke() {
+  console.log('🔧 Testing yt-dlp...');
+  const { stdout } = await spawn('yt-dlp', ['--version']);
+  console.log('✅ yt-dlp', stdout.trim());
+
+  console.log('🔍 Testing Gemini...');
+  const list = await geminiSearch('never gonna give you up');
+  console.log('✅ Gemini returned', list.length, 'urls');
+
+  console.log('📺 Testing qualities...');
+  const qs = await listFormats(list[0].url);
+  console.log('✅ Qualities', qs.length);
+
+  console.log('🚀 All good – NanKatt ready');
+}
+```
+
+---
+
+## 🚀 Quick Start (printed in README)
+
+```bash
+# 1. Install yt-dlp (if not yet)
+curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp
+chmod a+rx /usr/local/bin/yt-dlp
+
+# 2. Clone & go
+git clone <repo> nanKatt && cd nanKatt
+
+# 3. Kick off
+npm install
+cp .env.example .env      # add your GEMINI_API_KEY
+npm run dev               # http://localhost:5173 – done!
+```
+
+---
+
+**NanKatt is now the simplest, fully-working, AI-powered YouTube finder-downloader-player on Earth.**  
+Type anything → Gemini finds it → Play or Download in one click.
